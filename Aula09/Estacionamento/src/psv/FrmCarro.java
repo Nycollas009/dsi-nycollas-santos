@@ -1,12 +1,14 @@
-import javax.swing.table.DefaultTableModel;
-import java.util.List;
-import java.sql.Connection;
 
+package psv;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package psv;
+
+
+import javax.swing.table.DefaultTableModel;
+import java.util.List;
+import java.sql.Connection;
 
 /**
  *
@@ -72,8 +74,10 @@ public class FrmCarro extends javax.swing.JFrame {
         lblMensagem.addActionListener(this::lblMensagemActionPerformed);
 
         btnLimpar.setText("Limpar");
+        btnLimpar.addActionListener(this::btnLimparActionPerformed);
 
         btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
 
         btnAlterar.setText("Alterar");
         btnAlterar.addActionListener(this::btnAlterarActionPerformed);
@@ -85,6 +89,7 @@ public class FrmCarro extends javax.swing.JFrame {
         btnFechar.addActionListener(this::btnFecharActionPerformed);
 
         btnPesquisar.setText("Pesquisar");
+        btnPesquisar.addActionListener(this::btnPesquisarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -96,29 +101,30 @@ public class FrmCarro extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel5)
                         .addGap(18, 18, 18)
-                        .addComponent(txtDescricao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(txtDescricao)
+                        .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtCor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(txtCor))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel6)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lblMensagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                                .addComponent(lblMensagem)))
+                        .addGap(6, 6, 6))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(59, 531, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtPlaca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel1)
-                        .addGap(59, 59, 59))))
+                        .addComponent(txtPlaca)
+                        .addContainerGap())))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(41, Short.MAX_VALUE)
-                .addComponent(btnIncluir)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnIncluir, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAlterar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -134,15 +140,12 @@ public class FrmCarro extends javax.swing.JFrame {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel2)
-                            .addComponent(txtPlaca, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(txtPlaca, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
@@ -168,15 +171,17 @@ public class FrmCarro extends javax.swing.JFrame {
 
         tblConsulta.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Placa", "Cor", "Descrição"
             }
         ));
+        tblConsulta.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblConsultaMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblConsulta);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -223,25 +228,102 @@ public class FrmCarro extends javax.swing.JFrame {
     }//GEN-LAST:event_lblMensagemActionPerformed
 
     private void btnIncluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIncluirActionPerformed
-        Connection con = Conexao.abrirConexao();
-CarroDAO cd = new CarroDAO(con);
-CarroBean cb = new CarroBean();
+       Connection con = Conexao.abrirConexao();
+    CarroDAO cd = new CarroDAO(con);
+    CarroBean cb = new CarroBean();
 
-cb.setPlaca(txtPlaca.getText());
-cb.setCor(txtCor.getText());
-cb.setDescricao(txtDescricao.getText());
+    cb.setPlaca(txtPlaca.getText());
+    cb.setCor(txtCor.getText());
+    cb.setDescricao(txtDescricao.getText());
 
-lblMensagem.setText(cd.inserir(cb));
-Conexao.fecharConexao(con);
+    lblMensagem.setText(cd.inserir(cb));
+    Conexao.fecharConexao(con);
+
+   
+    btnPesquisarActionPerformed(evt);
     }//GEN-LAST:event_btnIncluirActionPerformed
 
     private void btnAlterarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlterarActionPerformed
-        // TODO add your handling code here:
+       Connection con = Conexao.abrirConexao();
+    CarroDAO cd = new CarroDAO(con);
+    CarroBean cb = new CarroBean();
+
+    cb.setPlaca(txtPlaca.getText());
+    cb.setCor(txtCor.getText());
+    cb.setDescricao(txtDescricao.getText());
+
+    lblMensagem.setText(cd.alterar(cb));
+    Conexao.fecharConexao(con);
+
+    btnPesquisarActionPerformed(evt);
     }//GEN-LAST:event_btnAlterarActionPerformed
 
     private void btnFecharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFecharActionPerformed
-        // TODO add your handling code here:
+      
+        System.exit(0);
     }//GEN-LAST:event_btnFecharActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+Connection con = Conexao.abrirConexao();
+    CarroDAO cd = new CarroDAO(con);
+    CarroBean cb = new CarroBean();
+
+    cb.setPlaca(txtPlaca.getText());
+
+    lblMensagem.setText(cd.excluir(cb));
+    Conexao.fecharConexao(con);
+
+    btnPesquisarActionPerformed(evt);      // TODO add your handling code here:
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnPesquisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPesquisarActionPerformed
+Connection con = Conexao.abrirConexao();
+    CarroDAO cd = new CarroDAO(con);
+    List<CarroBean> listaCarro = cd.listarTodos();
+
+    DefaultTableModel tbm = (DefaultTableModel) tblConsulta.getModel();
+
+
+    for (int i = tbm.getRowCount() - 1; i >= 0; i--) {
+        tbm.removeRow(i);
+    }
+
+    int i = 0;
+    if (listaCarro != null) {
+        for (CarroBean cb : listaCarro) {
+            tbm.addRow(new String[1]); 
+            tblConsulta.setValueAt(cb.getPlaca(), i, 0);     
+            tblConsulta.setValueAt(cb.getCor(), i, 1);       
+            tblConsulta.setValueAt(cb.getDescricao(), i, 2); 
+            i++;
+        }
+    }
+    Conexao.fecharConexao(con);       // TODO add your handling code here:
+    }//GEN-LAST:event_btnPesquisarActionPerformed
+
+    private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
+txtPlaca.setText("");
+txtCor.setText("");
+txtDescricao.setText("");
+lblMensagem.setText("");
+
+DefaultTableModel tbm = (DefaultTableModel) tblConsulta.getModel();
+for (int i = tbm.getRowCount() - 1; i >= 0; i--) {
+    tbm.removeRow(i);
+}        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLimparActionPerformed
+
+    private void tblConsultaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblConsultaMouseClicked
+Integer linha = tblConsulta.getSelectedRow();
+
+String placa = (String) tblConsulta.getValueAt(linha, 0);
+String cor = (String) tblConsulta.getValueAt(linha, 1);
+String descricao = (String) tblConsulta.getValueAt(linha, 2);
+
+txtPlaca.setText(placa);
+txtCor.setText(cor);
+txtDescricao.setText(descricao);        // TODO add your handling code here:
+    }//GEN-LAST:event_tblConsultaMouseClicked
 
     /**
      * @param args the command line arguments
